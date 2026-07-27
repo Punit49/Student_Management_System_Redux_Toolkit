@@ -3,19 +3,22 @@ import { createSlice } from "@reduxjs/toolkit";
 const Students = createSlice({
     name: "Students",
     initialState: {
-        Students: []
+        Students: JSON.parse(localStorage.getItem("students")) || []
     },
     reducers: {
-        addStudent: (state, actions) => {
-            state.Students.push(actions.payload)
-        }, 
-        updateStudent: (state, actions) => {
+        addStudent: (state, action) => {
+            state.Students.push(action.payload);
+            localStorage.setItem("students", JSON.stringify(state.Students));
+        },
+        updateStudent: (state, action) => {
             state.Students = state.Students.map((s) => {
-                return s.id === actions.payload.id ? actions.payload : s;
+                return s.id === action.payload.id ? action.payload : s;
             });
-        }, 
-        deleteStudent: (state, actions) => {
-            state.Students = state.Students.filter((s) => s.id !== actions.payload);
+            localStorage.setItem("students", JSON.stringify(state.Students));
+        },
+        deleteStudent: (state, action) => {
+            state.Students = state.Students.filter((s) => s.id !== action.payload);
+            localStorage.setItem("students", JSON.stringify(state.Students));
         }
     }
 });
